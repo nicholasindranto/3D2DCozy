@@ -132,6 +132,7 @@ public class Outline : MonoBehaviour {
 
   // fungsi untuk nyalain matiin outline
   public void ToggleOutline(bool active) {
+    Debug.Log("apakah masuk disini juga anjay??");
     if (isOutlineActive == active) return; // Skip jika statusnya sama
     isOutlineActive = active;
 
@@ -145,6 +146,7 @@ public class Outline : MonoBehaviour {
     if (active) {
         needsUpdate = true;
     }
+    Debug.Log("dan apakah sampe sini?");
   }
 
   void OnEnable() {

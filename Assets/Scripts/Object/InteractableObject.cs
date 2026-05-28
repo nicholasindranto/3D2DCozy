@@ -5,11 +5,9 @@ using UnityEngine;
 public class InteractableObject : MonoBehaviour, IInteractable
 {
     // reference ke scriptnya
-    private Outline outlineScript;
+    [SerializeField] private Outline outlineScript;
 
     void Start() {
-        // ambil scriptnya
-        outlineScript = GetComponent<Outline>();
         // Pastikan di awal game outline dalam kondisi mati
         if(outlineScript != null) outlineScript.ToggleOutline(false); 
     }
@@ -17,6 +15,7 @@ public class InteractableObject : MonoBehaviour, IInteractable
     // Pemicu dari collider IsTrigger milik Player
     void OnTriggerEnter(Collider other) {
         if (other.CompareTag("Player") && outlineScript != null) {
+            Debug.Log($"apakah masuk sini : {other.tag}");
             // kalau yang masuk ke collider player maka nyalakan outline
             outlineScript.ToggleOutline(true); // Nyalakan outline (Glow)
         }
